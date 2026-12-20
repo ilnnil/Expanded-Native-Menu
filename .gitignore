@@ -1,0 +1,13 @@
+*.exe
+*.dll
+*.pdb
+*.lib
+*.bin
+*.log
+*.csv
+target/
+play/
+caches/
+saves/
+logs/
+backups/
