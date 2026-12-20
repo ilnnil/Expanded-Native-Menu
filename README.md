@@ -10,6 +10,7 @@ Clean-room Rust implementation of native in-game **Pause -> Settings** integrati
   - Adds a live **`Graphics Preset`** selector (`Custom / 30+ Lock / 1440p Balanced / High (Stock) / Ultra`) as row #1 at the top of `GRAPHICS`.
   - **44 PC settings** + 1 Preset across clean native sections (fixing descending `sort_order`), Rust-owned `#[repr(C)]` native toggle (`0x21FD_55A2`) & slider (`0xE870_16BD`) widgets with `offset_of!`-verified layouts and custom vtables, lock-free 4-ring `TextTable` (`0xBEBE_xxxx`), and **revert-clears-pending-restart** tracking.
 - `prompt_switch.rs`: Live on-the-fly button-prompt switcher (`Auto / Xbox / PlayStation / Keyboard`) backed by an atomic `LIVE_MODE` + debounced input-source hook (zero restart required).
+- `live_prompts_patch.md`: Copy-paste wiring guide (3 small edits in `settings.rs`, `settings/overlay.rs`, and `run.rs`) to make live button-prompt switching work in any LARP fork.
 - `hooks_excerpt.rs`: The 5 clean detours (`SettingsScreen_FillTabs`, `SettingsScreen_AddCategory`, `SettingsScreen_FillRows`, `SettingsScreen_Update`, `TextDb_Lookup`) with exact RVAs and prologue bytes.
 
 ## Hook RVAs (Build `1.0.2.1`)
