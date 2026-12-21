@@ -71,7 +71,14 @@ struct TabDef {
     sections: &'static [SectionDef],
 }
 
-const PRESET_OPTIONS: &[&str] = &["Custom", "30+ Lock", "1440p Balanced", "High (Stock)", "Ultra"];
+const PRESET_OPTIONS: &[&str] = &[
+    "Custom",
+    "Performance (Max FPS)",
+    "30+ Lock",
+    "1440p Balanced",
+    "High (Stock)",
+    "Ultra",
+];
 
 /// Settings controlled by the `Graphics Preset` selector (indices match `PRESET_OPTIONS[1..]`).
 const PRESET_SETTINGS: &[SettingId] = &[
@@ -82,20 +89,23 @@ const PRESET_SETTINGS: &[SettingId] = &[
     SettingId::Volumetrics,
     SettingId::WaterQuality,
     SettingId::RtBvh,
+    SettingId::RtQuality,
     SettingId::ObjectLod,
     SettingId::GrassLod,
     SettingId::SmallCull,
 ];
 
-const PRESET_VALUES: [[u8; 10]; 4] = [
-    // 1: 30+ Lock (1 level down, Medium quality/RT, 0.75x LODs, 2.0 cull)
-    [1, 1, 1, 1, 1, 1, 1, 2, 2, 3],
-    // 2: 1440p Balanced (1 level down for 10 GB VRAM, High quality/RT, 1.0x LODs, 1.0 cull)
-    [1, 2, 2, 2, 2, 2, 2, 3, 3, 2],
-    // 3: High (Stock Series X: Full textures, High quality/RT, 1.0x LODs, 1.0 cull)
-    [0, 2, 2, 2, 2, 2, 2, 3, 3, 2],
-    // 4: Ultra (Full textures, Ultra quality/RT, 1.5x LODs, 0.5 cull)
-    [0, 3, 3, 3, 3, 3, 3, 4, 4, 1],
+const PRESET_VALUES: [[u8; 11]; 5] = [
+    // 1: Performance (Max FPS: 2 levels down, Low all incl. RT, 0.5x LODs, 4.0 cull)
+    [2, 0, 0, 0, 0, 0, 0, 0, 1, 1, 4],
+    // 2: 30+ Lock (1 level down, Low shadows/GI/vol/RT quality, Med refl/water/RT BVH, 0.75x LODs, 2.0 cull)
+    [1, 0, 0, 1, 0, 1, 1, 0, 2, 2, 3],
+    // 3: 1440p Balanced (10 GB VRAM: 1 level down, Med GI/vol/RT quality, High shadows/refl/water/RT BVH, 1.0x LODs)
+    [1, 2, 1, 2, 1, 2, 2, 1, 3, 3, 2],
+    // 4: High (Stock Series X: Full textures, High quality/RT, 1.0x LODs, 1.0 cull)
+    [0, 2, 2, 2, 2, 2, 2, 2, 3, 3, 2],
+    // 5: Ultra (Full textures, Ultra quality/RT, 1.5x LODs, 0.5 cull)
+    [0, 3, 3, 3, 3, 3, 3, 3, 4, 4, 1],
 ];
 
 const TABS: &[TabDef] = &[
@@ -452,7 +462,7 @@ fn menu() -> &'static Mutex<MenuState> {
 }
 
 fn current_preset() -> u8 {
-    let cur: [u8; 10] = std::array::from_fn(|i| read_setting_value(PRESET_SETTINGS[i]));
+    let cur: [u8; 11] = std::array::from_fn(|i| read_setting_value(PRESET_SETTINGS[i]));
     for (idx, preset) in PRESET_VALUES.iter().enumerate() {
         if &cur == preset {
             return (idx + 1) as u8;

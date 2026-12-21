@@ -7,7 +7,7 @@ Clean-room Rust implementation of native in-game **Pause -> Settings** integrati
   - Inserts **3 dedicated PC tabs** right after stock `DISPLAY` (`#4`):
     `CONTROL SCHEME | CONTROLLER | GAMEPLAY | DISPLAY | PC DISPLAY | GRAPHICS | ADV. GRAPHICS | UI | CAMERA | AUDIO | ACCOUNT`
   - Injects **`Button Prompts`** (`[LIVE]`) as row #1 inside stock `CONTROLLER` (`PC INPUT`) and **`First-Person View`** as row #1 inside stock `GAMEPLAY` (`PC GAMEPLAY`).
-  - Adds a live **`Graphics Preset`** selector (`Custom / 30+ Lock / 1440p Balanced / High (Stock) / Ultra`) as row #1 at the top of `GRAPHICS`.
+  - Adds a live **`Graphics Preset`** selector (`Custom / Performance (Max FPS) / 30+ Lock / 1440p Balanced / High (Stock) / Ultra`) as row #1 at the top of `GRAPHICS`.
   - **44 PC settings** + 1 Preset across clean native sections (fixing descending `sort_order`), Rust-owned `#[repr(C)]` native toggle (`0x21FD_55A2`) & slider (`0xE870_16BD`) widgets with `offset_of!`-verified layouts and custom vtables, lock-free 4-ring `TextTable` (`0xBEBE_xxxx`), and **revert-clears-pending-restart** tracking.
 - `prompt_switch.rs`: Live on-the-fly button-prompt switcher (`Auto / Xbox / PlayStation / Keyboard`) backed by an atomic `LIVE_MODE` + debounced input-source hook (zero restart required).
 - `live_prompts_patch.md`: Copy-paste wiring guide (3 small edits in `settings.rs`, `settings/overlay.rs`, and `run.rs`) to make live button-prompt switching work in any LARP fork.
@@ -25,3 +25,6 @@ Clean-room Rust implementation of native in-game **Pause -> Settings** integrati
 ## Credits
 - **Author:** `ilnnil` (Project Solstice)
 - **References:** `fxceless/bbc-mods` (`TextDb_Lookup` & pause screen reference), `shrddr/xbox_names` (symbol reference), `larp-more-better` (`OverlaySettings` host bridge).
+
+## License
+Licensed under the [MIT License](LICENSE).
